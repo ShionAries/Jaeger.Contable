@@ -47,7 +47,7 @@ namespace Jaeger.Contable.DataAccess.DependencyInjection {
             context = new MariaDbContext(connectionString);
             var tableResolver = new EjercicioContableTableResolver();
 
-            var cuentaRepository = new CuentaRepository(context);
+            var cuentaRepository = new CuentaRepository(context, tableResolver);
             var parametroRepository = new ParametroEmpresaRepository(context);
             var ctarubRepository = new CuentaRubroRepository(context);
             var rangoRepository = new RubroContableRepository(context);

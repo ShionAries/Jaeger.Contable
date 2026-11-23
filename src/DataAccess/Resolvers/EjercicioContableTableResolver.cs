@@ -3,6 +3,10 @@ using Jaeger.Contable.Domain.Interfaces.Repositories;
 
 namespace Jaeger.Contable.DataAccess.Resolvers {
     public sealed class EjercicioContableTableResolver : IEjercicioContableTableResolver {
+        public string ObtenerTablaCuentas(short ejercicio) {
+            return ObtenerTabla("CUENTAS", ejercicio);
+        }
+
         public string ObtenerTablaPolizas(short ejercicio) {
             return ObtenerTabla("POLIZAS", ejercicio);
         }

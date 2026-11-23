@@ -17,7 +17,6 @@ namespace Jaeger.Contable.Application.Services {
         private readonly IHistorialCuentaRepository _historialCuentaRepository;
         private readonly IEstadoContableCuentaRepository _estadoContableCuentaRepository;
         private readonly IPeriodoContableRepository _periodoContableRepository;
-
         private readonly int _idEmpresa;
 
         public CuentaService(
@@ -176,8 +175,8 @@ namespace Jaeger.Contable.Application.Services {
                     "La cuenta de contrapartida no existe en CUENTAS25.");
         }
 
-        public Task<List<RangoCuentaModel>> Lista1() {
-            return _cuentaRepository.Lista1();
+        public Task<List<RangoCuentaModel>> Lista1(short idEjercicio) {
+            return _cuentaRepository.Lista1(idEjercicio);
         }
 
         public async Task<bool> RegistrarCuentaEnRangoAsync(CuentaContable cuenta, int rango) {

@@ -12,9 +12,11 @@ using Jaeger.Contable.Domain.Interfaces.Repositories;
 namespace Jaeger.Contable.DataAccess.Repositories {
     public sealed class CuentaRepository : ICuentaRepository {
         private readonly MariaDbContext _context;
+        private readonly IEjercicioContableTableResolver _resolver;
 
-        public CuentaRepository(MariaDbContext context) {
+        public CuentaRepository(MariaDbContext context, IEjercicioContableTableResolver resolver) {
             _context = context ?? throw new ArgumentNullException(nameof(context));
+            _resolver = resolver ?? throw new ArgumentNullException(nameof(resolver));
         }
 
         public async Task<List<CuentaContable>> ObtenerPorPadreAsync(string ctaPapa) {
@@ -529,9 +531,24 @@ namespace Jaeger.Contable.DataAccess.Repositories {
             }
         }
 
-        public async Task<List<RangoCuentaModel>> Lista1() {
+        public async Task<List<CuentaContable>> ObtenerTodasAsync(short idEjercicio) {
+            try {
+                var tableName = this._resolver.ObtenerTablaCuentas(idEjercicio);
+                var sql = $"SELECT * FROM {tableName} WHERE STATUS = 'A' ORDER BY NUM_CTA;";
+                var rows = await this._context.Db.Ado.SqlQueryAsync<CuentaContableEntity>(sql);
+                //var rows = await _context.Db.Queryable<CuentaContableEntity>()
+                //    .OrderBy(x => x.NumCta)
+                //    .ToListAsync();
+
+                return rows.Select(CuentaMapper.ToDomain).ToList();
+            } catch (SqlSugarException ex) {
+                throw new InvalidOperationException("Error al consultar CUENTAS25.", ex);
+            }
+        }
+
+        public async Task<List<RangoCuentaModel>> Lista1(short idEjercicio) {
             var rangos = await ObtenerRangosActivosAsync();
-            var cuentas = await ObtenerTodasAsync();
+            var cuentas = await ObtenerTodasAsync(idEjercicio);
             var relaciones = await ObtenerRelacionesAsync();
             var resultado = new List<RangoCuentaModel>();
 

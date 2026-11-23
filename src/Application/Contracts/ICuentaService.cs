@@ -5,7 +5,7 @@ using Jaeger.Contable.Domain.Entities;
 namespace Jaeger.Contable.Application.Contracts {
     public interface ICuentaService {
         Task<List<CuentaContable>> ObtenerCuentasActivasAsync();
-        Task<List<RangoCuentaModel>> Lista1();
+        Task<List<RangoCuentaModel>> Lista1(short idEjercicio);
         Task<List<RubroContableModel>> ListarEstructuraRangosActivosAsync();
         Task<bool> RegistrarCuentaAsync(CuentaContable cuenta);
         Task<string> GenerarSiguienteNumeroCuentaAsync(string cuentaPadre, short nivel);

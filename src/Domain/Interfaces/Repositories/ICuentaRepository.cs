@@ -11,7 +11,7 @@ namespace Jaeger.Contable.Domain.Interfaces.Repositories {
         Task<List<CuentaContable>> ObtenerHijosAsync(string cuentaPapa);
         Task<List<CuentaContable>> ObtenerRaicesAsync();
         Task<List<RangoConCuentasDto>> ObtenerRangosConCuentasAsync();
-        Task<List<RangoCuentaModel>> Lista1();
+        Task<List<RangoCuentaModel>> Lista1(short idEjercicio);
         Task<List<RubroContableModel>> ObtenerRangosActivosAsync();
         Task<List<RubroContableModel>> ObtenerRangosPorCuentaAsync(string numeroCuenta);
         Task<bool> AsociarCuentaRangoAsync(string numeroCuenta, int rango, string segPapa);

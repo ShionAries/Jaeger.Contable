@@ -10,7 +10,6 @@ namespace Jaeger.Contable.Forms {
     public partial class CuentaContableCatalogoForm : Form {
         private readonly ICuentaService _cuentaService;
         private readonly IMotorContableService _motorContableService;
-        
         private List<RangoCuentaModel> _cuentas;
         private bool _cargandoCatalogo;
 
@@ -23,22 +22,30 @@ namespace Jaeger.Contable.Forms {
             _cuentaService = cuentaService ?? throw new ArgumentNullException(nameof(cuentaService));
             _motorContableService = motorContableService ?? throw new ArgumentNullException(nameof(motorContableService));
             this.grdRubros.AutoGenerateColumns = false;
+            this.Shown += async (s, e) => { await this.CargarEjerciciosAsync(); };
         }
 
         private async void CuentaContableCatalogoForm_Load(object sender, EventArgs e) {
-            await CargarCatalogoAsync();
+            //await CargarCatalogoAsync();
+            this.cmbEjercicio.SelectedIndexChanged += async (s1, e1) => { await this.CargarCatalogoAsync(); };
+        }
+
+        private async Task CargarEjerciciosAsync() {
+            this.cmbEjercicio.Items.Clear();
+            this.cmbEjercicio.Items.AddRange((await this._cuentaService.ObtenerEjercicioTodosAsync()).Select(x => x.ToString()).ToArray());
         }
 
         private async Task CargarCatalogoAsync(int? rangoSeleccionado = null, string cuentaSeleccionada = null) {
             if (_cargandoCatalogo)
                 return;
+            if (string.IsNullOrEmpty(this.cmbEjercicio.Text))
+                return;
 
             _cargandoCatalogo = true;
             try {
+                var idejercicio = short.Parse(this.cmbEjercicio.Text);
                 await _motorContableService.InicializarAsync(1);
-                this.cmbEjercicio.Items.Clear();
-                this.cmbEjercicio.Items.AddRange((await this._cuentaService.ObtenerEjercicioTodosAsync()).Select(x => x.ToString()).ToArray());
-                _cuentas = await _cuentaService.Lista1();
+                _cuentas = await _cuentaService.Lista1(idejercicio);
                 var rangos = await _cuentaService.ListarEstructuraRangosActivosAsync();
 
                 grdRubros.DataSource = null;
@@ -157,7 +164,7 @@ namespace Jaeger.Contable.Forms {
 
                 if (cuenta.Status.Equals("B"))
                     actual.ForeColor = System.Drawing.Color.Red;
-                
+
                 var padre = NormalizarNumero(cuenta.CtaPapa);
                 TreeNode nodoPadre;
 

@@ -15,9 +15,7 @@ namespace Jaeger.Contable.Application.Services {
         private readonly IConfiguracionCuentaService _configuracionService;
         private ConfiguracionNiveles _configuracion;
 
-        public MotorContableService(
-            ICuentaRepository cuentaRepository,
-            IConfiguracionCuentaService configuracionService) {
+        public MotorContableService(ICuentaRepository cuentaRepository, IConfiguracionCuentaService configuracionService) {
 
             _cuentaRepository = cuentaRepository ?? throw new ArgumentNullException(nameof(cuentaRepository));
             _configuracionService = configuracionService ?? throw new ArgumentNullException(nameof(configuracionService));
@@ -63,8 +61,10 @@ namespace Jaeger.Contable.Application.Services {
                 : string.Concat(segmentos);
         }
 
-        /// <summary>Calcula un número disponible para mostrar una previsualización.
-        /// La reserva definitiva se realiza al registrar la cuenta.</summary>
+        /// <summary>
+        /// Calcula un número disponible para mostrar una previsualización.
+        /// La reserva definitiva se realiza al registrar la cuenta.
+        /// </summary>
         public async Task<string> GenerarSiguienteCuentaDinamicaAsync(string ctaPapa, short nivel) {
             ValidarConfiguracionCargada();
 
@@ -87,13 +87,6 @@ namespace Jaeger.Contable.Application.Services {
             var generador = new GeneradorNumeroCuenta(estructura);
             return generador.Generar(existentes, padre, nivel);
         }
-
-        //public Task<string> GenerarSiguienteCuentaDinamicaAsync(CuentaContable cuenta) {
-        //    if (cuenta == null)
-        //        throw new ArgumentNullException(nameof(cuenta));
-
-        //    return GenerarSiguienteCuentaDinamicaAsync(cuenta.CtaPapa, cuenta.Nivel);
-        //}
 
         private void ValidarConfiguracionCargada() {
             if (_configuracion == null)

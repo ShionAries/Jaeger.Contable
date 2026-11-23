@@ -25,7 +25,10 @@ namespace Jaeger.Contable.Forms {
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CuentaContableCatalogoForm));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.ToolBar = new System.Windows.Forms.ToolStrip();
+            this.lblEjercicio = new System.Windows.Forms.ToolStripLabel();
+            this.cmbEjercicio = new System.Windows.Forms.ToolStripComboBox();
             this.Agregar = new System.Windows.Forms.ToolStripButton();
             this.Editar = new System.Windows.Forms.ToolStripButton();
             this.Desactivar = new System.Windows.Forms.ToolStripButton();
@@ -39,8 +42,6 @@ namespace Jaeger.Contable.Forms {
             this.lblTitulo = new System.Windows.Forms.Label();
             this.EstadoStrip = new System.Windows.Forms.StatusStrip();
             this.statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.lblEjercicio = new System.Windows.Forms.ToolStripLabel();
-            this.cmbEjercicio = new System.Windows.Forms.ToolStripComboBox();
             this.ToolBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Contenedor1)).BeginInit();
             this.Contenedor1.Panel1.SuspendLayout();
@@ -65,6 +66,17 @@ namespace Jaeger.Contable.Forms {
             this.ToolBar.Size = new System.Drawing.Size(925, 25);
             this.ToolBar.TabIndex = 0;
             this.ToolBar.Text = "toolStrip1";
+            // 
+            // lblEjercicio
+            // 
+            this.lblEjercicio.Name = "lblEjercicio";
+            this.lblEjercicio.Size = new System.Drawing.Size(54, 22);
+            this.lblEjercicio.Text = "Ejercicio:";
+            // 
+            // cmbEjercicio
+            // 
+            this.cmbEjercicio.Name = "cmbEjercicio";
+            this.cmbEjercicio.Size = new System.Drawing.Size(75, 25);
             // 
             // Agregar
             // 
@@ -136,6 +148,8 @@ namespace Jaeger.Contable.Forms {
             this.grdRubros.AllowUserToAddRows = false;
             this.grdRubros.AllowUserToDeleteRows = false;
             this.grdRubros.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.grdRubros.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.grdRubros.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
             this.grdRubros.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdRubros.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -154,11 +168,11 @@ namespace Jaeger.Contable.Forms {
             // Rango
             // 
             this.Rango.DataPropertyName = "Rango";
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.Format = "#00";
-            dataGridViewCellStyle1.NullValue = "000";
-            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(3);
-            this.Rango.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Format = "#00";
+            dataGridViewCellStyle2.NullValue = "000";
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(3);
+            this.Rango.DefaultCellStyle = dataGridViewCellStyle2;
             this.Rango.FillWeight = 50F;
             this.Rango.HeaderText = "Rango";
             this.Rango.Name = "Rango";
@@ -212,17 +226,6 @@ namespace Jaeger.Contable.Forms {
             this.statusLabel.Name = "statusLabel";
             this.statusLabel.Size = new System.Drawing.Size(15, 17);
             this.statusLabel.Text = "[]";
-            // 
-            // lblEjercicio
-            // 
-            this.lblEjercicio.Name = "lblEjercicio";
-            this.lblEjercicio.Size = new System.Drawing.Size(54, 22);
-            this.lblEjercicio.Text = "Ejercicio:";
-            // 
-            // cmbEjercicio
-            // 
-            this.cmbEjercicio.Name = "cmbEjercicio";
-            this.cmbEjercicio.Size = new System.Drawing.Size(75, 25);
             // 
             // CuentaContableCatalogoForm
             // 
