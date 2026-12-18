@@ -23,10 +23,10 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnCerrar = new System.Windows.Forms.Button();
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnGuardar = new System.Windows.Forms.Button();
@@ -34,14 +34,6 @@
             this.cboMoneda = new System.Windows.Forms.ComboBox();
             this.numClave = new System.Windows.Forms.NumericUpDown();
             this.gridData = new System.Windows.Forms.DataGridView();
-            this.Clave = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Descripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepresiacionNormal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepresiacionInmediata = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MaximoDepresiacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MetodoDepresiacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepresiacionProyectada = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IdMoneda = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.txtMetodo = new System.Windows.Forms.TextBox();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.lblPrefijo = new System.Windows.Forms.Label();
@@ -67,11 +59,19 @@
             this.txtCtaGastos = new System.Windows.Forms.TextBox();
             this.txtCtaGan = new System.Windows.Forms.TextBox();
             this.grpInformacion = new System.Windows.Forms.GroupBox();
+            this.btnMetodoDep = new System.Windows.Forms.Button();
             this.btnCuentaGanancia = new System.Windows.Forms.Button();
             this.btnCuentaGastos = new System.Windows.Forms.Button();
             this.btnCuentaDepresia = new System.Windows.Forms.Button();
             this.btnCuentaActivo = new System.Windows.Forms.Button();
-            this.btnMetodoDep = new System.Windows.Forms.Button();
+            this.Clave = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Descripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepresiacionNormal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepresiacionInmediata = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MaximoDepresiacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MetodoDepresiacion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepresiacionProyectada = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IdMoneda = new System.Windows.Forms.DataGridViewComboBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.numClave)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDedNormal)).BeginInit();
@@ -160,85 +160,6 @@
             this.gridData.Size = new System.Drawing.Size(831, 185);
             this.gridData.TabIndex = 21;
             // 
-            // Clave
-            // 
-            this.Clave.DataPropertyName = "Clave";
-            this.Clave.FillWeight = 50F;
-            this.Clave.HeaderText = "Clave";
-            this.Clave.Name = "Clave";
-            this.Clave.ReadOnly = true;
-            this.Clave.Width = 50;
-            // 
-            // Descripcion
-            // 
-            this.Descripcion.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
-            this.Descripcion.DataPropertyName = "Descripcion";
-            this.Descripcion.HeaderText = "Descripción";
-            this.Descripcion.Name = "Descripcion";
-            this.Descripcion.ReadOnly = true;
-            this.Descripcion.Width = 88;
-            // 
-            // DepresiacionNormal
-            // 
-            this.DepresiacionNormal.DataPropertyName = "DepresiacionNormal";
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle5.Format = "N4";
-            dataGridViewCellStyle5.NullValue = "0.00";
-            this.DepresiacionNormal.DefaultCellStyle = dataGridViewCellStyle5;
-            this.DepresiacionNormal.HeaderText = "Dep. normal";
-            this.DepresiacionNormal.Name = "DepresiacionNormal";
-            this.DepresiacionNormal.ReadOnly = true;
-            // 
-            // DepresiacionInmediata
-            // 
-            this.DepresiacionInmediata.DataPropertyName = "DepresiacionInmediata";
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle6.Format = "N4";
-            this.DepresiacionInmediata.DefaultCellStyle = dataGridViewCellStyle6;
-            this.DepresiacionInmediata.HeaderText = "Dep. inmediata";
-            this.DepresiacionInmediata.Name = "DepresiacionInmediata";
-            this.DepresiacionInmediata.ReadOnly = true;
-            // 
-            // MaximoDepresiacion
-            // 
-            this.MaximoDepresiacion.DataPropertyName = "MaximoDepresiacion";
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle7.Format = "N4";
-            this.MaximoDepresiacion.DefaultCellStyle = dataGridViewCellStyle7;
-            this.MaximoDepresiacion.HeaderText = "Máx. ded.";
-            this.MaximoDepresiacion.Name = "MaximoDepresiacion";
-            this.MaximoDepresiacion.ReadOnly = true;
-            // 
-            // MetodoDepresiacion
-            // 
-            this.MetodoDepresiacion.DataPropertyName = "MetodoDepresiacion";
-            this.MetodoDepresiacion.HeaderText = "Método";
-            this.MetodoDepresiacion.Name = "MetodoDepresiacion";
-            this.MetodoDepresiacion.ReadOnly = true;
-            // 
-            // DepresiacionProyectada
-            // 
-            this.DepresiacionProyectada.DataPropertyName = "DepresiacionProyectada";
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle8.Format = "N4";
-            this.DepresiacionProyectada.DefaultCellStyle = dataGridViewCellStyle8;
-            this.DepresiacionProyectada.HeaderText = "Dep. proyectada";
-            this.DepresiacionProyectada.Name = "DepresiacionProyectada";
-            this.DepresiacionProyectada.ReadOnly = true;
-            // 
-            // IdMoneda
-            // 
-            this.IdMoneda.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
-            this.IdMoneda.DataPropertyName = "IdMoneda";
-            this.IdMoneda.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.Nothing;
-            this.IdMoneda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.IdMoneda.HeaderText = "Moneda";
-            this.IdMoneda.Name = "IdMoneda";
-            this.IdMoneda.ReadOnly = true;
-            this.IdMoneda.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.IdMoneda.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.IdMoneda.Width = 71;
-            // 
             // txtMetodo
             // 
             this.txtMetodo.Location = new System.Drawing.Point(522, 19);
@@ -310,9 +231,9 @@
             this.lblDepNormal.AutoSize = true;
             this.lblDepNormal.Location = new System.Drawing.Point(6, 54);
             this.lblDepNormal.Name = "lblDepNormal";
-            this.lblDepNormal.Size = new System.Drawing.Size(69, 13);
+            this.lblDepNormal.Size = new System.Drawing.Size(78, 13);
             this.lblDepNormal.TabIndex = 10;
-            this.lblDepNormal.Text = "Dep. Normal:";
+            this.lblDepNormal.Text = "Tasa contable:";
             // 
             // numDedNormal
             // 
@@ -326,9 +247,9 @@
             this.lblDepInmediata.AutoSize = true;
             this.lblDepInmediata.Location = new System.Drawing.Point(185, 54);
             this.lblDepInmediata.Name = "lblDepInmediata";
-            this.lblDepInmediata.Size = new System.Drawing.Size(82, 13);
+            this.lblDepInmediata.Size = new System.Drawing.Size(61, 13);
             this.lblDepInmediata.TabIndex = 10;
-            this.lblDepInmediata.Text = "Dep. Inmediata:";
+            this.lblDepInmediata.Text = "Tasa fiscal:";
             // 
             // numDedImed
             // 
@@ -342,18 +263,18 @@
             this.lblMaxDepresia.AutoSize = true;
             this.lblMaxDepresia.Location = new System.Drawing.Point(377, 54);
             this.lblMaxDepresia.Name = "lblMaxDepresia";
-            this.lblMaxDepresia.Size = new System.Drawing.Size(96, 13);
+            this.lblMaxDepresia.Size = new System.Drawing.Size(82, 13);
             this.lblMaxDepresia.TabIndex = 10;
-            this.lblMaxDepresia.Text = "Máx. depresiación:";
+            this.lblMaxDepresia.Text = "Máx. deducible:";
             // 
             // lblDepProyectada
             // 
             this.lblDepProyectada.AutoSize = true;
-            this.lblDepProyectada.Location = new System.Drawing.Point(580, 54);
+            this.lblDepProyectada.Location = new System.Drawing.Point(618, 54);
             this.lblDepProyectada.Name = "lblDepProyectada";
-            this.lblDepProyectada.Size = new System.Drawing.Size(90, 13);
+            this.lblDepProyectada.Size = new System.Drawing.Size(101, 13);
             this.lblDepProyectada.TabIndex = 10;
-            this.lblDepProyectada.Text = "Dep. Proyectada:";
+            this.lblDepProyectada.Text = "% Dep. Proyectada:";
             // 
             // numMaxDepresiacion
             // 
@@ -364,7 +285,7 @@
             // 
             // numDepProyectada
             // 
-            this.numDepProyectada.Location = new System.Drawing.Point(676, 50);
+            this.numDepProyectada.Location = new System.Drawing.Point(725, 50);
             this.numDepProyectada.Name = "numDepProyectada";
             this.numDepProyectada.Size = new System.Drawing.Size(98, 20);
             this.numDepProyectada.TabIndex = 24;
@@ -390,9 +311,9 @@
             this.lblCuentaDepresiacion.AutoSize = true;
             this.lblCuentaDepresiacion.Location = new System.Drawing.Point(202, 83);
             this.lblCuentaDepresiacion.Name = "lblCuentaDepresiacion";
-            this.lblCuentaDepresiacion.Size = new System.Drawing.Size(107, 13);
+            this.lblCuentaDepresiacion.Size = new System.Drawing.Size(156, 13);
             this.lblCuentaDepresiacion.TabIndex = 11;
-            this.lblCuentaDepresiacion.Text = "Cuenta depresiación:";
+            this.lblCuentaDepresiacion.Text = "Cuenta depresiación del activo:";
             // 
             // txtCtaDepre
             // 
@@ -406,18 +327,18 @@
             this.lblCuentaGastos.AutoSize = true;
             this.lblCuentaGastos.Location = new System.Drawing.Point(398, 83);
             this.lblCuentaGastos.Name = "lblCuentaGastos";
-            this.lblCuentaGastos.Size = new System.Drawing.Size(78, 13);
+            this.lblCuentaGastos.Size = new System.Drawing.Size(107, 13);
             this.lblCuentaGastos.TabIndex = 11;
-            this.lblCuentaGastos.Text = "Cuenta gastos:";
+            this.lblCuentaGastos.Text = "Gastos depreciación:";
             // 
             // lblCuentaGanancias
             // 
             this.lblCuentaGanancias.AutoSize = true;
             this.lblCuentaGanancias.Location = new System.Drawing.Point(594, 82);
             this.lblCuentaGanancias.Name = "lblCuentaGanancias";
-            this.lblCuentaGanancias.Size = new System.Drawing.Size(96, 13);
+            this.lblCuentaGanancias.Size = new System.Drawing.Size(122, 13);
             this.lblCuentaGanancias.TabIndex = 11;
-            this.lblCuentaGanancias.Text = "Cuenta ganancias:";
+            this.lblCuentaGanancias.Text = "Baja o venta de activos:";
             // 
             // txtCtaGastos
             // 
@@ -472,6 +393,16 @@
             this.grpInformacion.TabIndex = 31;
             this.grpInformacion.TabStop = false;
             // 
+            // btnMetodoDep
+            // 
+            this.btnMetodoDep.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnMetodoDep.Location = new System.Drawing.Point(601, 19);
+            this.btnMetodoDep.Name = "btnMetodoDep";
+            this.btnMetodoDep.Size = new System.Drawing.Size(34, 20);
+            this.btnMetodoDep.TabIndex = 32;
+            this.btnMetodoDep.Text = "...";
+            this.btnMetodoDep.UseVisualStyleBackColor = true;
+            // 
             // btnCuentaGanancia
             // 
             this.btnCuentaGanancia.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
@@ -512,15 +443,84 @@
             this.btnCuentaActivo.Text = "...";
             this.btnCuentaActivo.UseVisualStyleBackColor = true;
             // 
-            // btnMetodoDep
+            // Clave
             // 
-            this.btnMetodoDep.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnMetodoDep.Location = new System.Drawing.Point(601, 19);
-            this.btnMetodoDep.Name = "btnMetodoDep";
-            this.btnMetodoDep.Size = new System.Drawing.Size(34, 20);
-            this.btnMetodoDep.TabIndex = 32;
-            this.btnMetodoDep.Text = "...";
-            this.btnMetodoDep.UseVisualStyleBackColor = true;
+            this.Clave.DataPropertyName = "Clave";
+            this.Clave.FillWeight = 50F;
+            this.Clave.HeaderText = "Clave";
+            this.Clave.Name = "Clave";
+            this.Clave.ReadOnly = true;
+            this.Clave.Width = 50;
+            // 
+            // Descripcion
+            // 
+            this.Descripcion.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
+            this.Descripcion.DataPropertyName = "Descripcion";
+            this.Descripcion.HeaderText = "Descripción";
+            this.Descripcion.Name = "Descripcion";
+            this.Descripcion.ReadOnly = true;
+            this.Descripcion.Width = 88;
+            // 
+            // DepresiacionNormal
+            // 
+            this.DepresiacionNormal.DataPropertyName = "DepresiacionNormal";
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle1.Format = "N4";
+            dataGridViewCellStyle1.NullValue = "0.00";
+            this.DepresiacionNormal.DefaultCellStyle = dataGridViewCellStyle1;
+            this.DepresiacionNormal.HeaderText = "Tasa dep. cont.";
+            this.DepresiacionNormal.Name = "DepresiacionNormal";
+            this.DepresiacionNormal.ReadOnly = true;
+            // 
+            // DepresiacionInmediata
+            // 
+            this.DepresiacionInmediata.DataPropertyName = "DepresiacionInmediata";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle2.Format = "N4";
+            this.DepresiacionInmediata.DefaultCellStyle = dataGridViewCellStyle2;
+            this.DepresiacionInmediata.HeaderText = "Tasa dep. fisc.";
+            this.DepresiacionInmediata.Name = "DepresiacionInmediata";
+            this.DepresiacionInmediata.ReadOnly = true;
+            // 
+            // MaximoDepresiacion
+            // 
+            this.MaximoDepresiacion.DataPropertyName = "MaximoDepresiacion";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle3.Format = "N4";
+            this.MaximoDepresiacion.DefaultCellStyle = dataGridViewCellStyle3;
+            this.MaximoDepresiacion.HeaderText = "Máx. deducible";
+            this.MaximoDepresiacion.Name = "MaximoDepresiacion";
+            this.MaximoDepresiacion.ReadOnly = true;
+            // 
+            // MetodoDepresiacion
+            // 
+            this.MetodoDepresiacion.DataPropertyName = "MetodoDepresiacion";
+            this.MetodoDepresiacion.HeaderText = "Método de depreciación";
+            this.MetodoDepresiacion.Name = "MetodoDepresiacion";
+            this.MetodoDepresiacion.ReadOnly = true;
+            // 
+            // DepresiacionProyectada
+            // 
+            this.DepresiacionProyectada.DataPropertyName = "DepresiacionProyectada";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle4.Format = "N4";
+            this.DepresiacionProyectada.DefaultCellStyle = dataGridViewCellStyle4;
+            this.DepresiacionProyectada.HeaderText = "Dep. proyectada";
+            this.DepresiacionProyectada.Name = "DepresiacionProyectada";
+            this.DepresiacionProyectada.ReadOnly = true;
+            // 
+            // IdMoneda
+            // 
+            this.IdMoneda.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.DisplayedCells;
+            this.IdMoneda.DataPropertyName = "IdMoneda";
+            this.IdMoneda.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.Nothing;
+            this.IdMoneda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.IdMoneda.HeaderText = "Moneda";
+            this.IdMoneda.Name = "IdMoneda";
+            this.IdMoneda.ReadOnly = true;
+            this.IdMoneda.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.IdMoneda.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.IdMoneda.Width = 71;
             // 
             // ActivoFijoTipoCatalogoForm
             // 
@@ -593,6 +593,7 @@
         private System.Windows.Forms.Button btnCuentaDepresia;
         private System.Windows.Forms.Button btnCuentaActivo;
         private System.Windows.Forms.Button btnCuentaGanancia;
+        private System.Windows.Forms.Button btnMetodoDep;
         private System.Windows.Forms.DataGridViewTextBoxColumn Clave;
         private System.Windows.Forms.DataGridViewTextBoxColumn Descripcion;
         private System.Windows.Forms.DataGridViewTextBoxColumn DepresiacionNormal;
@@ -601,6 +602,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn MetodoDepresiacion;
         private System.Windows.Forms.DataGridViewTextBoxColumn DepresiacionProyectada;
         private System.Windows.Forms.DataGridViewComboBoxColumn IdMoneda;
-        private System.Windows.Forms.Button btnMetodoDep;
     }
 }

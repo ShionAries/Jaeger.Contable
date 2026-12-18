@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 
 namespace Jaeger.Contable.Domain.Entities {
-    /// <summary>Resultado de la validación estructural y jerárquica de una cuenta.</summary>
+    /// <summary>
+    /// Resultado de la validación estructural y jerárquica de una cuenta.
+    /// </summary>
     public sealed class ResultadoValidacionCuenta {
         private readonly List<string> _errores;
 

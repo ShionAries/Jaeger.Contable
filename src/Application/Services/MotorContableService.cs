@@ -16,7 +16,6 @@ namespace Jaeger.Contable.Application.Services {
         private ConfiguracionNiveles _configuracion;
 
         public MotorContableService(ICuentaRepository cuentaRepository, IConfiguracionCuentaService configuracionService) {
-
             _cuentaRepository = cuentaRepository ?? throw new ArgumentNullException(nameof(cuentaRepository));
             _configuracionService = configuracionService ?? throw new ArgumentNullException(nameof(configuracionService));
         }

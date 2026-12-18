@@ -24,8 +24,8 @@ namespace Jaeger.Contable.Forms {
         /// </summary>
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CuentaContableCatalogoForm));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.ToolBar = new System.Windows.Forms.ToolStrip();
             this.lblEjercicio = new System.Windows.Forms.ToolStripLabel();
             this.cmbEjercicio = new System.Windows.Forms.ToolStripComboBox();
@@ -75,6 +75,8 @@ namespace Jaeger.Contable.Forms {
             // 
             // cmbEjercicio
             // 
+            this.cmbEjercicio.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEjercicio.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.cmbEjercicio.Name = "cmbEjercicio";
             this.cmbEjercicio.Size = new System.Drawing.Size(75, 25);
             // 
@@ -148,8 +150,8 @@ namespace Jaeger.Contable.Forms {
             this.grdRubros.AllowUserToAddRows = false;
             this.grdRubros.AllowUserToDeleteRows = false;
             this.grdRubros.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.grdRubros.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.grdRubros.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
             this.grdRubros.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
             this.grdRubros.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.grdRubros.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -168,11 +170,11 @@ namespace Jaeger.Contable.Forms {
             // Rango
             // 
             this.Rango.DataPropertyName = "Rango";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.Format = "#00";
-            dataGridViewCellStyle2.NullValue = "000";
-            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(3);
-            this.Rango.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.Format = "#00";
+            dataGridViewCellStyle4.NullValue = "000";
+            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(3);
+            this.Rango.DefaultCellStyle = dataGridViewCellStyle4;
             this.Rango.FillWeight = 50F;
             this.Rango.HeaderText = "Rango";
             this.Rango.Name = "Rango";
@@ -257,7 +259,6 @@ namespace Jaeger.Contable.Forms {
         private System.Windows.Forms.ToolStrip ToolBar;
         private System.Windows.Forms.ToolStripButton Agregar;
         private System.Windows.Forms.SplitContainer Contenedor1;
- 
         private System.Windows.Forms.DataGridView grdRubros;
         private System.Windows.Forms.TreeView tvCuentas;
         private System.Windows.Forms.StatusStrip EstadoStrip;

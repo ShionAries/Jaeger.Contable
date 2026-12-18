@@ -32,7 +32,9 @@ namespace Jaeger.Contable.DataAccess.Repositories {
                     GUION_SINO = x.GuionSiNo,
                     CONTABLINEA = x.ContabLinea
                 };
-            } catch (SqlSugarException ex) { throw new InvalidOperationException("Error al consultar PARAMEMP.", ex); }
+            } catch (SqlSugarException ex) {
+                throw new InvalidOperationException("Error al consultar PARAMEMP.", ex);
+            }
         }
 
         public async Task ActualizarEstructuraCuentaAsync(ParametroEmpresa p) {
@@ -53,7 +55,9 @@ namespace Jaeger.Contable.DataAccess.Repositories {
                         NivelActu = p.NIVELACTU,
                         GuionSiNo = p.GUION_SINO
                     }).Where(x => x.IdEmp == p.IDEMP).ExecuteCommandAsync();
-            } catch (SqlSugarException ex) { throw new InvalidOperationException("Error al actualizar la estructura de cuentas en PARAMEMP.", ex); }
+            } catch (SqlSugarException ex) {
+                throw new InvalidOperationException("Error al actualizar la estructura de cuentas en PARAMEMP.", ex);
+            }
         }
     }
 }

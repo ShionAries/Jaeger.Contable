@@ -26,6 +26,14 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.gridData = new System.Windows.Forms.DataGridView();
+            this.Clave = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Tipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            this.Descripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MontoOriginal = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FecAdquisicion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NumSerie = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TipoCambio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.txtBuscar = new System.Windows.Forms.TextBox();
             this.lblBuscar = new System.Windows.Forms.Label();
             this.btnCerrar = new System.Windows.Forms.Button();
@@ -66,7 +74,7 @@
             this.txtMarca = new System.Windows.Forms.TextBox();
             this.txtDescripcion = new System.Windows.Forms.TextBox();
             this.txtClave = new System.Windows.Forms.TextBox();
-            this.tabPageDepresiacion = new System.Windows.Forms.TabPage();
+            this.tabPageDepreciacion = new System.Windows.Forms.TabPage();
             this.lblAcumuladaFiscal = new System.Windows.Forms.Label();
             this.lblDepresiacionAcumulada = new System.Windows.Forms.Label();
             this.lblMaxDeduccion = new System.Windows.Forms.Label();
@@ -116,14 +124,6 @@
             this.txtPolizaSeg = new System.Windows.Forms.TextBox();
             this.lblEjercicio = new System.Windows.Forms.Label();
             this.cmbEjercicio = new System.Windows.Forms.ComboBox();
-            this.Clave = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Tipo = new System.Windows.Forms.DataGridViewComboBoxColumn();
-            this.Descripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MontoOriginal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FecAdquisicion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NumSerie = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TipoCambio = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.gridData)).BeginInit();
             this.tabControls.SuspendLayout();
             this.tabPageGeneral.SuspendLayout();
@@ -132,7 +132,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numMontoOrigEx)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numValMer)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMontoOrig)).BeginInit();
-            this.tabPageDepresiacion.SuspendLayout();
+            this.tabPageDepreciacion.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDepFis)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDepAcu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMaxDed)).BeginInit();
@@ -166,6 +166,70 @@
             this.gridData.RowHeadersVisible = false;
             this.gridData.Size = new System.Drawing.Size(774, 170);
             this.gridData.TabIndex = 24;
+            // 
+            // Clave
+            // 
+            this.Clave.DataPropertyName = "Clave";
+            this.Clave.HeaderText = "Clave";
+            this.Clave.Name = "Clave";
+            this.Clave.ReadOnly = true;
+            // 
+            // Tipo
+            // 
+            this.Tipo.DataPropertyName = "Tipo";
+            this.Tipo.HeaderText = "Tipo";
+            this.Tipo.Name = "Tipo";
+            this.Tipo.ReadOnly = true;
+            this.Tipo.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Tipo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            // 
+            // Descripcion
+            // 
+            this.Descripcion.DataPropertyName = "Descripcion";
+            this.Descripcion.HeaderText = "Descripción";
+            this.Descripcion.Name = "Descripcion";
+            this.Descripcion.ReadOnly = true;
+            // 
+            // MontoOriginal
+            // 
+            this.MontoOriginal.DataPropertyName = "MontoOriginal";
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle1.Format = "N2";
+            this.MontoOriginal.DefaultCellStyle = dataGridViewCellStyle1;
+            this.MontoOriginal.HeaderText = "Monto orig.";
+            this.MontoOriginal.Name = "MontoOriginal";
+            this.MontoOriginal.ReadOnly = true;
+            // 
+            // FecAdquisicion
+            // 
+            this.FecAdquisicion.DataPropertyName = "FecAdquisicion";
+            this.FecAdquisicion.HeaderText = "Adquisición";
+            this.FecAdquisicion.Name = "FecAdquisicion";
+            this.FecAdquisicion.ReadOnly = true;
+            // 
+            // Status
+            // 
+            this.Status.DataPropertyName = "Status";
+            this.Status.HeaderText = "Estatus";
+            this.Status.Name = "Status";
+            this.Status.ReadOnly = true;
+            // 
+            // NumSerie
+            // 
+            this.NumSerie.DataPropertyName = "NumSerie";
+            this.NumSerie.HeaderText = "Serie";
+            this.NumSerie.Name = "NumSerie";
+            this.NumSerie.ReadOnly = true;
+            // 
+            // TipoCambio
+            // 
+            this.TipoCambio.DataPropertyName = "TipoCambio";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle2.Format = "N6";
+            this.TipoCambio.DefaultCellStyle = dataGridViewCellStyle2;
+            this.TipoCambio.HeaderText = "T. cambio";
+            this.TipoCambio.Name = "TipoCambio";
+            this.TipoCambio.ReadOnly = true;
             // 
             // txtBuscar
             // 
@@ -228,7 +292,7 @@
             this.tabControls.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControls.Controls.Add(this.tabPageGeneral);
-            this.tabControls.Controls.Add(this.tabPageDepresiacion);
+            this.tabControls.Controls.Add(this.tabPageDepreciacion);
             this.tabControls.Controls.Add(this.tabPageSeguro);
             this.tabControls.Location = new System.Drawing.Point(14, 214);
             this.tabControls.Name = "tabControls";
@@ -355,9 +419,9 @@
             this.lblValorMercado.AutoSize = true;
             this.lblValorMercado.Location = new System.Drawing.Point(552, 120);
             this.lblValorMercado.Name = "lblValorMercado";
-            this.lblValorMercado.Size = new System.Drawing.Size(78, 13);
+            this.lblValorMercado.Size = new System.Drawing.Size(93, 13);
             this.lblValorMercado.TabIndex = 21;
-            this.lblValorMercado.Text = "Valor mercado:";
+            this.lblValorMercado.Text = "Valor de mercado:";
             // 
             // lblBandInm
             // 
@@ -537,33 +601,33 @@
             this.txtClave.Size = new System.Drawing.Size(141, 20);
             this.txtClave.TabIndex = 22;
             // 
-            // tabPageDepresiacion
+            // tabPageDepreciacion
             // 
-            this.tabPageDepresiacion.Controls.Add(this.lblAcumuladaFiscal);
-            this.tabPageDepresiacion.Controls.Add(this.lblDepresiacionAcumulada);
-            this.tabPageDepresiacion.Controls.Add(this.lblMaxDeduccion);
-            this.tabPageDepresiacion.Controls.Add(this.lblInicioDepFiscal);
-            this.tabPageDepresiacion.Controls.Add(this.lblTasaDep);
-            this.tabPageDepresiacion.Controls.Add(this.lblFechaEliminacion);
-            this.tabPageDepresiacion.Controls.Add(this.lblTasaDepFiscal);
-            this.tabPageDepresiacion.Controls.Add(this.lblInicioDep);
-            this.tabPageDepresiacion.Controls.Add(this.lblMetodo);
-            this.tabPageDepresiacion.Controls.Add(this.numDepFis);
-            this.tabPageDepresiacion.Controls.Add(this.numDepAcu);
-            this.tabPageDepresiacion.Controls.Add(this.dtIniDepFis);
-            this.tabPageDepresiacion.Controls.Add(this.numMaxDed);
-            this.tabPageDepresiacion.Controls.Add(this.dtFechaEliminacion);
-            this.tabPageDepresiacion.Controls.Add(this.numTasDep);
-            this.tabPageDepresiacion.Controls.Add(this.dtIniDep);
-            this.tabPageDepresiacion.Controls.Add(this.numTasDepFis);
-            this.tabPageDepresiacion.Controls.Add(this.txtMetDep);
-            this.tabPageDepresiacion.Location = new System.Drawing.Point(4, 22);
-            this.tabPageDepresiacion.Name = "tabPageDepresiacion";
-            this.tabPageDepresiacion.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageDepresiacion.Size = new System.Drawing.Size(766, 248);
-            this.tabPageDepresiacion.TabIndex = 1;
-            this.tabPageDepresiacion.Text = "Depresiación";
-            this.tabPageDepresiacion.UseVisualStyleBackColor = true;
+            this.tabPageDepreciacion.Controls.Add(this.lblAcumuladaFiscal);
+            this.tabPageDepreciacion.Controls.Add(this.lblDepresiacionAcumulada);
+            this.tabPageDepreciacion.Controls.Add(this.lblMaxDeduccion);
+            this.tabPageDepreciacion.Controls.Add(this.lblInicioDepFiscal);
+            this.tabPageDepreciacion.Controls.Add(this.lblTasaDep);
+            this.tabPageDepreciacion.Controls.Add(this.lblFechaEliminacion);
+            this.tabPageDepreciacion.Controls.Add(this.lblTasaDepFiscal);
+            this.tabPageDepreciacion.Controls.Add(this.lblInicioDep);
+            this.tabPageDepreciacion.Controls.Add(this.lblMetodo);
+            this.tabPageDepreciacion.Controls.Add(this.numDepFis);
+            this.tabPageDepreciacion.Controls.Add(this.numDepAcu);
+            this.tabPageDepreciacion.Controls.Add(this.dtIniDepFis);
+            this.tabPageDepreciacion.Controls.Add(this.numMaxDed);
+            this.tabPageDepreciacion.Controls.Add(this.dtFechaEliminacion);
+            this.tabPageDepreciacion.Controls.Add(this.numTasDep);
+            this.tabPageDepreciacion.Controls.Add(this.dtIniDep);
+            this.tabPageDepreciacion.Controls.Add(this.numTasDepFis);
+            this.tabPageDepreciacion.Controls.Add(this.txtMetDep);
+            this.tabPageDepreciacion.Location = new System.Drawing.Point(4, 22);
+            this.tabPageDepreciacion.Name = "tabPageDepreciacion";
+            this.tabPageDepreciacion.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageDepreciacion.Size = new System.Drawing.Size(766, 248);
+            this.tabPageDepreciacion.TabIndex = 1;
+            this.tabPageDepreciacion.Text = "Depreciación";
+            this.tabPageDepreciacion.UseVisualStyleBackColor = true;
             // 
             // lblAcumuladaFiscal
             // 
@@ -797,9 +861,9 @@
             this.lblCompania.AutoSize = true;
             this.lblCompania.Location = new System.Drawing.Point(167, 14);
             this.lblCompania.Name = "lblCompania";
-            this.lblCompania.Size = new System.Drawing.Size(57, 13);
+            this.lblCompania.Size = new System.Drawing.Size(119, 13);
             this.lblCompania.TabIndex = 35;
-            this.lblCompania.Text = "Compañia:";
+            this.lblCompania.Text = "Compañia aseguradora:";
             // 
             // lblResponsable
             // 
@@ -842,9 +906,9 @@
             this.lblAgente.AutoSize = true;
             this.lblAgente.Location = new System.Drawing.Point(375, 14);
             this.lblAgente.Name = "lblAgente";
-            this.lblAgente.Size = new System.Drawing.Size(44, 13);
+            this.lblAgente.Size = new System.Drawing.Size(94, 13);
             this.lblAgente.TabIndex = 37;
-            this.lblAgente.Text = "Agente:";
+            this.lblAgente.Text = "Agente de seguro:";
             // 
             // lblProximoMantenimiento
             // 
@@ -860,9 +924,9 @@
             this.lblCobertura.AutoSize = true;
             this.lblCobertura.Location = new System.Drawing.Point(10, 56);
             this.lblCobertura.Name = "lblCobertura";
-            this.lblCobertura.Size = new System.Drawing.Size(56, 13);
+            this.lblCobertura.Size = new System.Drawing.Size(94, 13);
             this.lblCobertura.TabIndex = 38;
-            this.lblCobertura.Text = "Cobertura:";
+            this.lblCobertura.Text = "Tipo de cobertura:";
             // 
             // numCostoMan
             // 
@@ -987,70 +1051,6 @@
             this.cmbEjercicio.Size = new System.Drawing.Size(107, 21);
             this.cmbEjercicio.TabIndex = 36;
             // 
-            // Clave
-            // 
-            this.Clave.DataPropertyName = "Clave";
-            this.Clave.HeaderText = "Clave";
-            this.Clave.Name = "Clave";
-            this.Clave.ReadOnly = true;
-            // 
-            // Tipo
-            // 
-            this.Tipo.DataPropertyName = "Tipo";
-            this.Tipo.HeaderText = "Tipo";
-            this.Tipo.Name = "Tipo";
-            this.Tipo.ReadOnly = true;
-            this.Tipo.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Tipo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            // 
-            // Descripcion
-            // 
-            this.Descripcion.DataPropertyName = "Descripcion";
-            this.Descripcion.HeaderText = "Descripción";
-            this.Descripcion.Name = "Descripcion";
-            this.Descripcion.ReadOnly = true;
-            // 
-            // MontoOriginal
-            // 
-            this.MontoOriginal.DataPropertyName = "MontoOriginal";
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle1.Format = "N2";
-            this.MontoOriginal.DefaultCellStyle = dataGridViewCellStyle1;
-            this.MontoOriginal.HeaderText = "Monto orig.";
-            this.MontoOriginal.Name = "MontoOriginal";
-            this.MontoOriginal.ReadOnly = true;
-            // 
-            // FecAdquisicion
-            // 
-            this.FecAdquisicion.DataPropertyName = "FecAdquisicion";
-            this.FecAdquisicion.HeaderText = "Adquisición";
-            this.FecAdquisicion.Name = "FecAdquisicion";
-            this.FecAdquisicion.ReadOnly = true;
-            // 
-            // Status
-            // 
-            this.Status.DataPropertyName = "Status";
-            this.Status.HeaderText = "Estatus";
-            this.Status.Name = "Status";
-            this.Status.ReadOnly = true;
-            // 
-            // NumSerie
-            // 
-            this.NumSerie.DataPropertyName = "NumSerie";
-            this.NumSerie.HeaderText = "Serie";
-            this.NumSerie.Name = "NumSerie";
-            this.NumSerie.ReadOnly = true;
-            // 
-            // TipoCambio
-            // 
-            this.TipoCambio.DataPropertyName = "TipoCambio";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle2.Format = "N6";
-            this.TipoCambio.DefaultCellStyle = dataGridViewCellStyle2;
-            this.TipoCambio.HeaderText = "T. cambio";
-            this.TipoCambio.Name = "TipoCambio";
-            this.TipoCambio.ReadOnly = true;
-            // 
             // ActivoFijoCatalogoForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1080,8 +1080,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.numMontoOrigEx)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numValMer)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMontoOrig)).EndInit();
-            this.tabPageDepresiacion.ResumeLayout(false);
-            this.tabPageDepresiacion.PerformLayout();
+            this.tabPageDepreciacion.ResumeLayout(false);
+            this.tabPageDepreciacion.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDepFis)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDepAcu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numMaxDed)).EndInit();
@@ -1110,7 +1110,7 @@
         private System.Windows.Forms.Button btnNuevo;
         private System.Windows.Forms.TabControl tabControls;
         private System.Windows.Forms.TabPage tabPageGeneral;
-        private System.Windows.Forms.TabPage tabPageDepresiacion;
+        private System.Windows.Forms.TabPage tabPageDepreciacion;
         private System.Windows.Forms.TabPage tabPageSeguro;
         private System.Windows.Forms.Label lblTipoCambio;
         private System.Windows.Forms.Label lblStatus;

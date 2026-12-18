@@ -6,7 +6,9 @@ using SqlSugar;
 using Jaeger.Contable.Domain.Interfaces.Repositories;
 
 namespace Jaeger.Contable.DataAccess.Repositories {
-    /// <summary>Consulta el historial contable de las cuentas.</summary>
+    /// <summary>
+    /// Consulta el historial contable de las cuentas.
+    /// </summary>
     public sealed class HistorialCuentaRepository : IHistorialCuentaRepository {
         private readonly MariaDbContext _context;
 
